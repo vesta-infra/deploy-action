@@ -1,0 +1,47 @@
+name: Deploy to Vesta
+description: Deploy a container image to Kubernetes through Vesta, and wait until the new version is running.
+author: Vesta
+branding:
+  icon: upload-cloud
+  color: purple
+inputs:
+  url:
+    description: Address of your Vesta dashboard, such as https://vesta.example.com
+    required: true
+  token:
+    description: Vesta API token with the deploy scope. Keep it in a secret.
+    required: true
+  app:
+    description: Name of the app in Vesta
+    required: true
+  environment:
+    description: Environment to deploy to, such as staging
+    required: true
+  tag:
+    description: Image tag to run. The app's image repository is set in Vesta.
+    required: true
+  reason:
+    description: Note kept in Vesta's audit log. Defaults to a link to the workflow run.
+    required: false
+  commit-sha:
+    description: Commit the image was built from, kept in Vesta's audit log
+    required: false
+    default: ${{ github.sha }}
+  wait:
+    description: Wait until the new version is running, and fail the job if it does not start
+    required: false
+    default: 'true'
+  timeout:
+    description: How long to wait, such as 90s, 10m or 1h
+    required: false
+    default: 10m
+outputs:
+  deployment-id:
+    description: ID Vesta gave the deploy
+  image:
+    description: Full image reference being deployed
+  status:
+    description: running, stopped, failed, superseded, timeout, or accepted when the action did not wait
+runs:
+  using: node24
+  main: src/index.js

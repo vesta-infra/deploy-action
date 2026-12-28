@@ -1,0 +1,9 @@
+{
+  "name": "deploy-action",
+  "private": true,
+  "description": "GitHub Action that deploys an image to Vesta",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test" }
+}
